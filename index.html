@@ -158,65 +158,27 @@
     border: 1px solid var(--hero-line);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.04);
-    padding: 22px 24px 8px;
+    padding: 22px 24px 10px;
   }
 
-  .status-head {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding-bottom: 16px;
+  .status-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.25rem;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--hero-line);
   }
-
-  .dot {
-    position: relative;
-    width: 10px;
-    height: 10px;
-    margin-top: 8px;
-    border-radius: 50%;
-    background: var(--ok);
-    flex-shrink: 0;
-  }
-  .dot::after {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    border: 2px solid var(--ok);
-    opacity: 0;
-    animation: ping 2.4s ease-out infinite;
-  }
-
-  @keyframes ping {
-    0% { transform: scale(0.5); opacity: 0.7; }
-    80%, 100% { transform: scale(1.5); opacity: 0; }
-  }
-
-  .status-head strong { display: block; font-weight: 500; }
-  .status-head span { color: var(--hero-muted); font-size: 0.9375rem; }
 
   .status dl { margin: 0; }
 
   .status .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
     padding: 13px 0;
     border-bottom: 1px solid var(--hero-line);
   }
   .status .row:last-child { border-bottom: 0; }
 
-  .status dt { color: var(--hero-muted); font-size: 0.9375rem; }
-  .status dd {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.625rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
+  .status dt { font-weight: 500; }
+  .status dd { color: var(--hero-muted); font-size: 0.9375rem; margin-top: 2px; }
 
   /* ---------- Nav ---------- */
   .nav {
@@ -455,13 +417,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .dot::after { animation: none; }
   }
 
   @media print {
     .nav, .actions, .skip-link { display: none; }
     .hero, .contact { background: none; color: #000; padding: 24px 0; }
-    .hero .sub, .status dt, .status-head span, .contact .lede, .contact .fine { color: #333; }
+    .hero .sub, .status dd, .contact .lede, .contact .fine { color: #333; }
     .status { border-color: #ccc; }
     main section { padding: 24px 0; }
   }
@@ -493,19 +454,13 @@
       </div>
     </div>
 
-    <aside class="status" aria-label="Current role at a glance">
-      <div class="status-head">
-        <span class="dot" aria-hidden="true"></span>
-        <div>
-          <strong>Now at Scotiabank</strong>
-          <span>Leading Canada's production robotics environment</span>
-        </div>
-      </div>
+    <aside class="status" aria-label="What I do">
+      <p class="status-title">What I do</p>
       <dl>
-        <div class="row"><dt>Automated processes in production</dt><dd>1,200+</dd></div>
-        <div class="row"><dt>Platform uptime</dt><dd>99.5%</dd></div>
-        <div class="row"><dt>Reduction in deployment time</dt><dd>30%</dd></div>
-        <div class="row"><dt>Developers on my team</dt><dd>5</dd></div>
+        <div class="row"><dt>Production operations</dt><dd>Keep bank-wide automation running and SLA-compliant</dd></div>
+        <div class="row"><dt>Change and release</dt><dd>CI/CD releases in Azure DevOps, from IST to QAT to PROD</dd></div>
+        <div class="row"><dt>Automation</dt><dd>UiPath, Pega/Openspan, Automation Anywhere</dd></div>
+        <div class="row"><dt>Dashboards</dt><dd>Power BI for capacity, network and bot KPIs</dd></div>
       </dl>
     </aside>
   </div>
@@ -532,7 +487,7 @@
       <div>
         <div class="prose">
           <p>I'm a Technical Manager with 9+ years of progressive experience leading production operations, development teams and enterprise technology programs, most recently in regulated financial services.</p>
-          <p>At Scotiabank I run Canada's production robotics environment: 1,200+ automated processes across bank-wide systems, a team of 5 developers, and the CI/CD release process that moves every change into production, with 99.5% uptime.</p>
+          <p>At Scotiabank I run Canada's production robotics environment: the automated processes that run across bank-wide systems, the development team that supports them, and the CI/CD release process that moves every change into production.</p>
           <p>My background is hands-on. I've built automation on Pega/Openspan, UiPath and Automation Anywhere, written Python, C# and Java, and built Power BI dashboards that monitor mainframe capacity, network reliability and bot performance. I also hold credentials in AI/ML and project management.</p>
         </div>
         <dl class="facts">
@@ -561,7 +516,7 @@
             <div class="group">
               <h4>Production operations</h4>
               <ul>
-                <li>Lead operations of Canada's production robotics environment, managing 1,200+ automated processes across multiple bank-wide systems with 99.5% uptime.</li>
+                <li>Lead operations of Canada's production robotics environment, managing automated processes across multiple bank-wide systems and keeping them highly available.</li>
                 <li>Diagnose and resolve production outages quickly, using deep knowledge of enterprise systems to minimize downtime and maintain SLA compliance.</li>
                 <li>Ensure the team follows operational risk management, regulatory compliance, AML/ATF protocols and conduct risk frameworks.</li>
               </ul>
@@ -572,14 +527,14 @@
               <ul>
                 <li>Run CI/CD change release management in Azure DevOps, moving deployments through <span class="pipeline"><b>IST</b><i aria-hidden="true">›</i><b>QAT</b><i aria-hidden="true">›</i><b>PROD</b></span> while keeping security protocols intact.</li>
                 <li>Lead technical change management with source system owners and business stakeholders: assessing the scope of changes, conducting impact analysis and risk assessment, and coordinating communication to keep operations ready.</li>
-                <li>Cut deployment time by 30% by finding and rolling out process and tooling improvements.</li>
+                <li>Reduced deployment time by finding and rolling out process and tooling improvements.</li>
               </ul>
             </div>
 
             <div class="group">
               <h4>Team leadership</h4>
               <ul>
-                <li>Lead a team of 5 developers: running daily standups, triaging and assigning bug fixes and enhancement requests, removing blockers, and balancing competing stakeholder demands to keep production priorities on track.</li>
+                <li>Lead a team of developers: running daily standups, triaging and assigning bug fixes and enhancement requests, removing blockers, and balancing competing stakeholder demands to keep production priorities on track.</li>
               </ul>
             </div>
 
@@ -615,7 +570,7 @@
           <div class="role-body">
             <h3>IT Analyst 1 | Senior Developer/Lead</h3>
             <ul>
-              <li>Managed a team of 5 developers on the Cat Parts initiative, ensuring delivery on time and to quality standards.</li>
+              <li>Managed a development team on the Cat Parts initiative, ensuring delivery on time and to quality standards.</li>
               <li>Designed, developed and implemented end-to-end automation solutions for critical business processes on enterprise automation platforms.</li>
               <li>Led development initiatives and ran technical training for teams on best practices and enterprise tools.</li>
               <li>Conducted design and code reviews to keep all automation projects aligned with architectural standards.</li>
